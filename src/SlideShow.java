@@ -11,6 +11,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.Color;
 
+/**
+ * Top Destinations SlideShow for SNHU Travel.
+ * Updated to fulfill the new Product Owner requirement: focus the booking
+ * tool on detox/wellness travel destinations.
+ * Only content-related sections (title and slide text) were changed.
+ * Structure, navigation, and image-loading logic remain unchanged.
+ */
 public class SlideShow extends JFrame {
 
 	//Declare Variables
@@ -33,6 +40,8 @@ public class SlideShow extends JFrame {
 
 	/**
 	 * Initialize the contents of the frame.
+	 * Approach: Keep the original CardLayout, panel setup, and button wiring.
+	 * Only the window title was updated to reflect the wellness focus.
 	 */
 	private void initComponent() {
 		//Initialize variables to empty objects
@@ -52,7 +61,8 @@ public class SlideShow extends JFrame {
 		//Setup frame attributes
 		setSize(800, 600);
 		setLocationRelativeTo(null);
-		setTitle("Top 5 Destinations SlideShow");
+		// Updated title to match the new detox/wellness focus required by the Product Owner
+		setTitle("Top 5 Detox/Wellness Destinations SlideShow");
 		getContentPane().setLayout(new BorderLayout(10, 50));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -115,7 +125,9 @@ public class SlideShow extends JFrame {
 	}
 
 	/**
-	 * Method to get the images
+	 * Method to get the images.
+	 * Approach: Left unchanged so the existing TestImage resources continue to load.
+	 * Only the accompanying text descriptions were updated for the wellness theme.
 	 */
 	private String getResizeIcon(int i) {
 		String image = ""; 
@@ -134,20 +146,23 @@ public class SlideShow extends JFrame {
 	}
 	
 	/**
-	 * Method to get the text values
+	 * Method to get the text values.
+	 * Approach: Replaced general destination text with specific detox/wellness
+	 * destinations and short descriptions so the slideshow matches the new
+	 * Product Owner requirement while preserving the original HTML formatting.
 	 */
 	private String getTextDescription(int i) {
 		String text = ""; 
 		if (i==1){
-			text = "<html><body><font size='5'>#1 The Grand Canyon.</font> <br>Spectacular canyon views and hiking.</body></html>";
+			text = "<html><body><font size='5'>#1 Sedona Wellness Retreat.</font> <br>Guided detox programs and red-rock meditation trails. Top-selling wellness package available.</body></html>";
 		} else if (i==2){
-			text = "<html><body>#2 Top Destination</body></html>";
+			text = "<html><body><font size='5'>#2 Bali Yoga & Detox Center.</font> <br>Daily yoga, plant-based cleansing, and spa therapies. Top-selling wellness package available.</body></html>";
 		} else if (i==3){
-			text = "<html><body>#3 Top Destination</body></html>";
+			text = "<html><body><font size='5'>#3 Costa Rica Jungle Spa.</font> <br>Holistic detox immersions surrounded by rainforest. Top-selling wellness package available.</body></html>";
 		} else if (i==4){
-			text = "<html><body>#4 Top Destination</body></html>";
+			text = "<html><body><font size='5'>#4 Swiss Alpine Detox Clinic.</font> <br>Medical-grade detox and mountain wellness therapies. Top-selling wellness package available.</body></html>";
 		} else if (i==5){
-			text = "<html><body>#5 Top Destination</body></html>";
+			text = "<html><body><font size='5'>#5 Tulum Mindfulness Resort.</font> <br>Beachfront yoga, sound healing, and nutritional resets. Top-selling wellness package available.</body></html>";
 		}
 		return text;
 	}
